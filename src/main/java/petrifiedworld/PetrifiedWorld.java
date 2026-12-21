@@ -1,4 +1,4 @@
-package com.example.examplemod;
+package petrifiedworld;
 
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialEvent;
@@ -21,20 +21,21 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import petrifiedworld.common.PetriMaterials;
 
-@Mod(ExampleMod.MOD_ID)
+@Mod(PetrifiedWorld.MOD_ID)
 @SuppressWarnings("removal")
-public class ExampleMod {
+public class PetrifiedWorld {
 
-    public static final String MOD_ID = "examplemod";
+    public static final String MOD_ID = "petri";
     public static final Logger LOGGER = LogManager.getLogger();
-    public static GTRegistrate EXAMPLE_REGISTRATE = GTRegistrate.create(ExampleMod.MOD_ID);
+    public static final GTRegistrate PETRI_REGISTRATE = GTRegistrate.create(PetrifiedWorld.MOD_ID);
 
-    public ExampleMod() {
+    public PetrifiedWorld() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(this::clientSetup);
+        //modEventBus.addListener(this::commonSetup);
+        //modEventBus.addListener(this::clientSetup);
 
         modEventBus.addListener(this::addMaterialRegistries);
         modEventBus.addListener(this::addMaterials);
@@ -49,7 +50,7 @@ public class ExampleMod {
         // we need to register our object like this!
         MinecraftForge.EVENT_BUS.register(this);
 
-        EXAMPLE_REGISTRATE.registerRegistrate();
+        PETRI_REGISTRATE.registerRegistrate();
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -81,7 +82,7 @@ public class ExampleMod {
      * @param event
      */
     private void addMaterialRegistries(MaterialRegistryEvent event) {
-        GTCEuAPI.materialManager.createRegistry(ExampleMod.MOD_ID);
+        GTCEuAPI.materialManager.createRegistry(PetrifiedWorld.MOD_ID);
     }
 
     /**
@@ -91,6 +92,7 @@ public class ExampleMod {
      * @param event
      */
     private void addMaterials(MaterialEvent event) {
+        PetriMaterials.register();
         // CustomMaterials.init();
     }
 

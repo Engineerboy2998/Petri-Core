@@ -1,4 +1,4 @@
-package com.example.examplemod.mixin;
+package petrifiedworld.mixins;
 
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 
