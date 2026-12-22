@@ -34,8 +34,8 @@ public class PetrifiedWorld {
     public PetrifiedWorld() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        //modEventBus.addListener(this::commonSetup);
-        //modEventBus.addListener(this::clientSetup);
+        // modEventBus.addListener(this::commonSetup);
+        // modEventBus.addListener(this::clientSetup);
 
         modEventBus.addListener(this::addMaterialRegistries);
         modEventBus.addListener(this::addMaterials);
@@ -92,7 +92,7 @@ public class PetrifiedWorld {
      * @param event
      */
     private void addMaterials(MaterialEvent event) {
-        PetriMaterials.register();
+        PetriMaterials.init();
         // CustomMaterials.init();
     }
 
@@ -102,6 +102,7 @@ public class PetrifiedWorld {
      * @param event
      */
     private void modifyMaterials(PostMaterialEvent event) {
+        PetriMaterials.modify();
         // CustomMaterials.modify();
     }
 

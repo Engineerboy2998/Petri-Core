@@ -1,4 +1,6 @@
 {
   "material.petri.diluted_nitric_acid": "Diluted Nitric Acid",
-  "material.petri.revival_fluid": "Revival Fluid"
+  "material.petri.revival_fluid": "Revival Fluid",
+  "material.petri.crushed_grape_mixture": "Crushed Grape Mixture",
+  "tagprefix.axe_head": "%s Axe Head"
 }
