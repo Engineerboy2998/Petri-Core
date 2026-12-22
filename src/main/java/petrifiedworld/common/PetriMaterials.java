@@ -9,8 +9,6 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import petrifiedworld.PetrifiedWorld;
 
-import java.util.List;
-
 public class PetriMaterials {
 
     public static Material DILUTED_NITRIC_ACID;
@@ -38,13 +36,25 @@ public class PetriMaterials {
                 .buildAndRegister();
     }
 
-    private static void addTools(Material material, float speed, float damage, int durability, int harvestLevel, GTToolType[] tools) {
+    private static void addTools(Material material, float speed, float damage, int durability, int harvestLevel,
+                                 GTToolType[] tools) {
         material.setProperty(PropertyKey.TOOL, ToolProperty.Builder.of(speed, damage, durability, harvestLevel)
                 .types(tools)
                 .build());
     }
 
     public static void modify() {
-        addTools(GTMaterials.Granite, 5, 3.3f, 123, 2, new GTToolType[]{GTToolType.AXE});
+        PetriToolType.init();
+
+        GTToolType[] stoneTools = { GTToolType.AXE, GTToolType.KNIFE, GTToolType.HOE, GTToolType.PICKAXE,
+                PetriToolType.SPEAR }; // add spear when done
+        Material[] stoneMaterials = { GTMaterials.Stone, GTMaterials.Granite, GTMaterials.Andesite, GTMaterials.Diorite,
+                GTMaterials.GraniteRed, GTMaterials.Marble, GTMaterials.Deepslate, GTMaterials.Basalt,
+                GTMaterials.Blackstone };
+        // idk if black stone is that real
+
+        for (Material stoneMaterial : stoneMaterials) {
+            addTools(stoneMaterial, 0f, -1f, 64, 0, stoneTools);
+        }
     }
 }
